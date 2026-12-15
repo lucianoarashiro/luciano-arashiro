@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Luciano Arashiro · from the newest branch to the roots</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#121211;--muted:#5a574f;--gold:#8a6400;--yellow:#f2c12e;--soil:#efe8da;--serif:'Cormorant Garamond',Georgia,serif;--body:'IBM Plex Sans',system-ui,sans-serif;--mono:'IBM Plex Mono',ui-monospace,monospace}
+*{box-sizing:border-box} html{background:#fff} body{margin:0;color:var(--ink);font-family:var(--body);overflow-x:hidden}
+.bar{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:14px;padding:14px 20px;background:#121211;font:500 13px var(--mono)}
+.bar a{color:#e9e6dc;text-decoration:none} .bar .dl{background:var(--yellow);color:#121211;padding:9px 16px;border-radius:999px}
+.wrap{position:relative;max-width:1180px;margin:0 auto;padding:0 40px 0 0}
+#tree{position:absolute;left:0;top:0;pointer-events:none;overflow:visible}
+.col{position:relative;margin-left:200px;max-width:720px}
+header{padding:120px 0 40px}
+h1{font:600 60px/1 var(--serif);margin:0} h1 span{color:var(--yellow)}
+.role{font:500 15px/1.5 var(--body);margin:14px 0 6px}
+.motto{font:italic 400 25px/1.3 var(--serif);margin:0 0 14px}
+.contact{font:400 12px/1.9 var(--mono);color:var(--muted)}
+.contact a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--yellow);text-decoration-thickness:1.5px;text-underline-offset:3px}
+.lead{font-size:16px;line-height:1.8;margin:30px 0 0;color:#2a2a27}
+.howto{font:italic 400 20px/1.4 var(--serif);color:var(--muted);margin:28px 0 0}
+.seedbox{margin:26px 0 8px;padding:22px 24px 6px;background:#faf7ef;border-radius:14px}
+.sh2{display:flex;align-items:center;gap:8px;font:600 22px/1.2 var(--serif);margin:0 0 16px}
+.seeds .sh{display:flex;align-items:center;gap:10px;font:600 32px/1.15 var(--serif);margin:0 0 6px}
+.seedicon{width:22px;height:28px;animation:drift 7s ease-in-out infinite}
+@keyframes drift{0%,100%{transform:translate(0,0) rotate(-6deg)}50%{transform:translate(6px,-5px) rotate(8deg)}}
+.seeds .sub{font:italic 400 19px/1.4 var(--serif);color:var(--muted);margin:0 0 22px}
+.seed{margin:0 0 22px;padding-left:16px;border-left:2px solid var(--yellow)}
+.seed h4{font:600 15px/1.35 var(--body);margin:0 0 4px}
+.seed p{font-size:15px;line-height:1.85;margin:0;color:#2a2a27}
+@media print{.seedicon{animation:none}}
+.phase{position:relative;padding-top:120px}
+.phase .meta{font:500 12px var(--mono);color:var(--gold);letter-spacing:.03em}
+.phase h2{font:600 32px/1.15 var(--serif);margin:6px 0 4px}
+.phase h3{font:500 14px/1.4 var(--body);margin:0 0 16px;color:var(--muted)}
+.phase p{font-size:15.5px;line-height:1.85;margin:0 0 14px;color:#2a2a27}
+.phase p b{font-weight:600}
+.soil{position:relative;margin-top:110px;padding:90px 0 120px}
+.soil::before{content:"";position:absolute;left:50%;width:100vw;transform:translateX(-50%);top:0;bottom:0;background:linear-gradient(var(--soil),#e6dcc8);z-index:-1}
+.soil>div{margin-left:110px}
+.soil h2{font:600 32px/1.15 var(--serif);margin:0 0 6px}
+.soil .sub{font:italic 400 19px/1.4 var(--serif);color:var(--muted);margin:0 0 34px}
+.soil h4{font:600 12px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin:30px 0 10px}
+.soil p,.soil li{font-size:15px;line-height:1.8;margin:0;color:#2f2e29}
+.soil ul{margin:0;padding-left:18px} .soil li::marker{color:var(--gold)}
+.y{font:400 12px var(--mono);color:var(--muted)}
+.lema{font:italic 400 28px/1.3 var(--serif);margin:60px 0 0}
+.lema small{display:block;font:400 12px var(--mono);color:var(--muted);margin-top:10px;font-style:normal}
+.rv{opacity:0;transform:translateY(16px);transition:opacity 1s ease,transform 1s ease}
+.rv.in{opacity:1;transform:none}
+#tree .br{transform:scaleX(0);transition:transform 1.4s cubic-bezier(.2,.7,.2,1)}
+#tree .br.in{transform:scaleX(1)}
+#tree .lv{opacity:0;transition:opacity 1.2s ease .9s} #tree .br.in .lv{opacity:1}
+@media print{.bar{display:none}.rv{opacity:1;transform:none}#tree .br{transform:none}#tree .lv{opacity:1}}
+@media (max-width:760px){
+  .soil>div{margin-left:0}
+  .col{margin-left:58px;margin-right:18px} h1{font-size:44px} header{padding-top:70px}
+  .phase{padding-top:80px} .phase h2{font-size:27px}
+}
+</style></head><body>
+<nav class="bar"><a href="./">← Back to site</a><span style="display:flex;gap:18px;align-items:center"><a href="cv-arvore.html">Português</a><a href="cv-en.html">Classic résumé</a><a class="dl" href="Luciano_Arashiro_Arvore_EN.pdf" download>Download PDF ↓</a></span></nav>
+<div class="wrap" id="wrap">
+<svg id="tree" aria-hidden="true"></svg>
+<div class="col">
+  <header class="rv">
+    <h1>Luciano Arashiro<span>.</span></h1>
+    <p class="role">SAP HCM and SuccessFactors Functional Consultant · eSocial and WorkForce Software</p>
+    <p class="motto">In the SAP ecosystem, I try to be a good ancestor: caring for what I build so it lasts, and for the people I work with so they grow.</p>
+    <p class="contact">São Paulo, Brazil · <a href="https://www.linkedin.com/in/luciano-arashiro">linkedin.com/in/luciano-arashiro</a><br><a href="https://luciano-arashiro.vercel.app">luciano-arashiro.vercel.app</a> · <a href="https://github.com/lucianoarashiro">github.com/lucianoarashiro</a></p>
+    <p class="lead">I am an SAP HR functional consultant focused on time management, payroll and eSocial (Brazil's government HR reporting system). I started as a developer and have worked with SAP HCM since 2006, then with WorkForce Software, and now with SuccessFactors. I like to understand how systems work and how they talk to each other. I also care about building systems, documentation and teams that work well today and still make sense tomorrow, thinking of the people I work with and of those who are yet to arrive.</p>
+    <p class="howto">Here I tell my story from the newest branch down to the roots.</p>
+  </header>
+
+
+  <section class="phase rv">
+    <span class="meta">Grupo Boticário · May 2025 – present</span>
+    <h2>From the inside</h2>
+    <h3>Business Specialist (HR Systems) · in-house SAP consultant</h3>
+    <p>After many years in consulting, I was curious to see a company I admired from the inside, and I wanted to help a Brazilian company evolve its HR.</p>
+    <p>I started in SAP HCM support, handling tickets, mostly about time management. Besides the tickets, I trained the AMS team on eSocial.</p>
+    <p>One day HR came to me with a question: "Lu, we have a process here that people do by hand every month. Do you think you could help us with it?" We didn't have many development hours, and the ABAP developers were busy with other demands. Since HR had Excel, I built a spreadsheet with a script and showed them how it worked. It turned into a training session for the IT and HR teams, and they <b>still use it today</b>.</p>
+    <p>Since May 2026 I have been on the SuccessFactors migration project. I am <b>responsible for data migration and integrations</b> from SAP HCM/ECC to Employee Central and Employee Central Payroll, working with HR, architecture, development and partners. This is the branch that is still growing.</p>
+
+    <div class="seedbox"><h4 class="sh2"><svg class="seedicon" viewBox="-14 -14 28 34" aria-hidden="true"><g><path d="M0,0 L0,14" stroke="#121211" stroke-width=".8"/><ellipse cx="0" cy="16" rx="1.4" ry="2.7" fill="#121211"/><g stroke="#121211" stroke-width=".7"><path d="M0,0 L-6,-10"/><path d="M0,0 L-3,-11.5"/><path d="M0,0 L0,-12"/><path d="M0,0 L3,-11.5"/><path d="M0,0 L6,-10"/><path d="M0,0 L-9,-7"/><path d="M0,0 L9,-7"/></g></g></svg>Seeds I am planting in this project</h4>
+      <div class="seed">
+      <h4>A game to validate picklists</h4>
+      <p>Validating picklists in a migration is tedious and complex: figuring out which list goes to which field and checking that the values are right. It bothered me to just send key users a spreadsheet saying "translate this and check the values". So I built a Duolingo-style game that employees and key users play to validate the picklists.</p>
+    </div>
+      <div class="seed">
+      <h4>A site with what we have today</h4>
+      <p>I built a site with the initial documentation from the time management assessment, which the consulting partner used to create the first configurations and understand how things work today.</p>
+    </div>
+      <div class="seed">
+      <h4>Integrations that add up</h4>
+      <p>I think integration logs should serve the process, like the payroll close. Time integrations usually only have error logs. Ideally, there would be a dashboard that tells the whole story: we have 5,000 active employees who clock in, we received 4,570 wage type records, 300 are on leave, and 130 are left that we can't explain and need to investigate, whether it's an integration error or something else. The numbers are just an example.</p>
+    </div>
+    </div>
+  </section>
+
+  <section class="phase rv">
+    <span class="meta">Intelligenza IT · 2022 – 2025</span>
+    <h2>Other ways of seeing</h2>
+    <h3>WorkForce Software and SAP HCM PT functional consultant</h3>
+    <p>After years of eSocial, I wanted to learn something else: new methodologies, new ways to see, implement and configure a system. And most of the clients were outside Brazil.</p>
+    <p>Supporting WorkForce Software, I did rollouts, worked on international projects and took part in a <b>go-live for clients in the United States</b>. I also helped managers with scoping, estimates and team training. The platform called for JavaScript every day.</p>
+  </section>
+
+  <section class="phase rv">
+    <span class="meta">ITZ Labs · 2018 – 2022</span>
+    <h2>From project to product</h2>
+    <h3>Functional lead and solution architect</h3>
+    <p>The idea was to turn what we had learned on eSocial projects into a product. I was one of the people responsible for the eSocial product for SAP HCM and led a <b>functional team of up to 8 people</b>, taking care of hiring and training.</p>
+    <p>I helped build the totalizers, the reconciliation reports and the BAdIs that kept up with each eSocial update.</p>
+    <p>When I left, the team had structure, a new lead and good consultants. It is one of the things I am most proud of.</p>
+  </section>
+
+  <section class="phase rv">
+    <span class="meta">Intelligenza IT · 2011 – 2018</span>
+    <h2>Employee number 12</h2>
+    <h3>Senior SAP HCM consultant</h3>
+    <p>I joined Intelligenza because of the founder's enthusiasm and his vision for HR. We were about 12 or 15 people, and I was employee number 12. We worked in the office, and I remember arriving one day to find a consultant asleep on the floor. Talk about a scare. Maybe he had worked late, maybe he had gone out and decided to head straight to the office. We worked a lot back then, but it was a good place to be. Today it only brings laughs.</p>
+    <p>I did implementations and support, mostly time management, helped create products and sales proposals, and taught at the internal academies.</p>
+    <p>There was also the lunchbox. At one client, the lunches we ordered were left at the guardhouse by the entrance. One day I ordered one that came with radish, and I think the radish fermented. Talk about a stench. The guard held out bravely until I came to pick it up. We went to the kitchen to eat, with everyone complaining the whole way: "wow, the smell is following us, this can't be". When I opened the lunchbox, what a regret. I threw the radish away and hoped I wouldn't get sick. I think after that the guardhouse stopped accepting food, and everyone had to pick up their own outside.</p>
+    <p>There was an SAP HCM project that had stalled after problems with a partner. We took the client on and finished the implementation in <b>six weeks</b>. Years later, the key user I trained on that project became an outstanding payroll and time consultant.</p>
+    <p>When eSocial arrived, I was the functional focal point for <b>40 projects</b> that went live on the same date. Each client had its own consultant, most of them early in their careers, some who had never seen SAP, and I was there helping, training and reviewing the documents with them.</p>
+    <p>On go-live day, everyone celebrated each event sent successfully. Messages came in from one consultant after another: "I sent my first event!". It was great.</p>
+    <p>When I left in 2025, we were <b>almost 200 people</b>, and the company had been sold to HR Path.</p>
+  </section>
+
+  <section class="phase rv">
+    <span class="meta">HR Developers · 2006 – 2011</span>
+    <h2>The leap to SAP</h2>
+    <h3>SAP HCM functional consultant</h3>
+    <p>I was a PL/SQL and Progress 4GL developer when the chance to learn SAP came up. I took it for the challenge of learning something new, and that is how I became a functional consultant.</p>
+    <p>On my first SAP project, everyone showed up with a laptop. Then the senior consultant got a phone call and asked me to help with a move. A move, in the middle of the project? We went out to an ABAP developer's car, and there were his PC, monitor and keyboard. That was the move. He took his time buying a laptop and only gave in when those machines got good enough for the job.</p>
+    <p>I specialized in time management (SAP PT) and worked on implementations in Latin America and Angola.</p>
+  </section>
+
+  <section class="soil" id="soil">
+    <div class="rv">
+      <h2>In the soil</h2>
+      <p class="sub">What holds up everything that grew above.</p>
+      <h4>Education</h4>
+      <ul><li>Associate degree in Data Processing Technology <span class="y">FATEC-SP · 2000–2005</span></li><li>Coaching certification <span class="y">IGT · Oct 2025</span></li></ul>
+      <h4>Certifications</h4>
+      <ul><li>SAP SuccessFactors Employee Central Payroll Administration <span class="y">2026</span></li><li>SAP SuccessFactors Employee Central Core <span class="y">2025 · expired</span></li><li>SAP SuccessFactors Time Management <span class="y">2025 · expired</span></li><li>SAP Human Resources: Management &amp; Administration with mySAP ERP <span class="y">2008</span></li><li>WorkForce Software: Time L1 and L2, Reports, Interfaces and Demand Scheduling</li></ul>
+      <h4>Skills</h4>
+      <p>SAP HCM (PA, OM, PT, PY and eSocial) · SuccessFactors Employee Central and Employee Central Payroll, P2P integrations and data migration · WorkForce Software · SAP Query, basic ABAP and JavaScript, JSON/XML, Postman and SoapUI · team and key-user training</p>
+      <h4>Curiosity</h4>
+      <p>I am a curious person, and I have been thinking a lot about how to be a good ancestor, an idea I found in the books of Roman Krznaric and Daniel Munduruku. These reflections led me to write the Autopia book series (in Portuguese). I also like learning about topics that spark my curiosity, as in IRIS and Kotini, projects that grew out of a restlessness.</p>
+      <h4>Languages</h4>
+      <p>Portuguese, native · English, advanced reading with intermediate speaking and writing · Spanish, basic</p>
+      <p class="lema">Honor the past, dream of the future and live the present.<small>Luciano Arashiro · 2026</small></p>
+    </div>
+  </section>
+</div>
+</div>
+<script>
+(function(){
+  var NS='http://www.w3.org/2000/svg';
+  function rng(seed){return function(){seed=(seed*16807)%2147483647;return (seed-1)/2147483646}}
+  function taper(pts,w0,w1){ // pts: array [x,y]; returns filled path
+    var L=[],R=[],n=pts.length;
+    for(var i=0;i<n;i++){
+      var a=pts[Math.max(0,i-1)],b=pts[Math.min(n-1,i+1)],dx=b[0]-a[0],dy=b[1]-a[1],l=Math.hypot(dx,dy)||1;
+      var nx=-dy/l,ny=dx/l,w=(w0+(w1-w0)*i/(n-1))/2;
+      L.push([pts[i][0]+nx*w,pts[i][1]+ny*w]);R.push([pts[i][0]-nx*w,pts[i][1]-ny*w]);
+    }
+    var d='M'+L.map(function(p){return p[0].toFixed(1)+','+p[1].toFixed(1)}).join(' L');
+    d+=' L'+R.reverse().map(function(p){return p[0].toFixed(1)+','+p[1].toFixed(1)}).join(' L')+'Z';
+    return d;
+  }
+  function curve(x0,y0,x1,y1,x2,y2,n,wob,r){
+    var p=[];for(var i=0;i<=n;i++){var t=i/n,x=(1-t)*(1-t)*x0+2*(1-t)*t*x1+t*t*x2,y=(1-t)*(1-t)*y0+2*(1-t)*t*y1+t*t*y2;
+      p.push([x+(r()-.5)*wob*Math.sin(t*Math.PI),y+(r()-.5)*wob*Math.sin(t*Math.PI)])}return p;
+  }
+  function leaf(x,y,ang,s,fill,op){return '<path class="lf" transform="translate('+x.toFixed(1)+','+y.toFixed(1)+') rotate('+ang.toFixed(0)+') scale('+s.toFixed(2)+')" d="M0,0 C7,-6 18,-6 26,0 C18,5 7,5 0,0Z" fill="'+fill+'" fill-opacity="'+op+'"/>'}
+  function draw(){
+    var wrap=document.getElementById('wrap'), svg=document.getElementById('tree');
+    var W=wrap.offsetWidth, H=wrap.offsetHeight, mob=window.innerWidth<760;
+    svg.setAttribute('width',W);svg.setAttribute('height',H);svg.setAttribute('viewBox','0 0 '+W+' '+H);
+    var r=rng(7), TX=mob?26:92, soil=document.getElementById('soil'), GY=soil.offsetTop+40, top=40;
+    var out='';
+    // trunk: from soil up to top, slight sway, tapering
+    var tp=[],N=60;
+    for(var i=0;i<=N;i++){var t=i/N,y=GY-(GY-top)*t;tp.push([TX+Math.sin(t*4.1)*(mob?5:16)+Math.sin(t*11)*3,y])}
+    function tx(y){var t=(GY-y)/(GY-top);return TX+Math.sin(t*4.1)*(mob?5:16)+Math.sin(t*11)*3}
+    out+='<path d="'+taper(tp,mob?18:46,mob?4:9)+'" fill="#121211"/>';
+    out+='<path d="M'+(TX-(mob?18:44))+','+(GY+2)+' Q'+(TX-(mob?8:20))+','+(GY-30)+' '+(TX-(mob?8:20))+','+(GY-70)+' L'+(TX+(mob?8:20))+','+(GY-70)+' Q'+(TX+(mob?8:22))+','+(GY-30)+' '+(TX+(mob?20:48))+','+(GY+2)+'Z" fill="#121211"/>';
+    // bark lines
+    for(var k=-1;k<=1;k++){out+='<path d="M'+tp.filter(function(_,i){return i%2==0&&i<N-6}).map(function(p,i){return (p[0]+k*(mob?3:6)*(1-i/30)).toFixed(1)+','+p[1].toFixed(1)}).join(' L')+'" stroke="#3b3a35" stroke-width=".8" fill="none"/>'}
+    // canopy crown at top
+    for(var i=0;i<46;i++){var a=r()*Math.PI*2,rr=r()*(mob?30:70),x=TX+Math.cos(a)*rr*1.1+ (mob?10:25),y=top+20+Math.sin(a)*rr*.6;out+=leaf(x,y,r()*360,mob?.5:.7,i%7==0?'#f2c12e':'#8f8e86',i%7==0?.8:.85)}
+    // branches per phase
+    var phases=document.querySelectorAll('.phase'), colL=wrap.querySelector('.col').offsetLeft;
+    phases.forEach(function(ph,idx){
+      var y0=ph.offsetTop+ (mob?44:70), x0=tx(y0), tipX=mob?Math.min(W-30,colL+180):colL+Math.min(600,ph.offsetWidth*.82), tipY=y0-(mob?20:46);
+      var pts=curve(x0,y0+6,x0+(tipX-x0)*.45,y0+4,tipX,tipY,30,mob?2:5,r);
+      var g='<g class="br" style="transform-origin:'+x0.toFixed(0)+'px '+y0.toFixed(0)+'px">';
+      g+='<path d="'+taper(pts,mob?7:14,1.4)+'" fill="#121211"/>';
+      // twigs
+      [.35,.58,.8].forEach(function(t,j){var p=pts[Math.round(t*30)],up=j%2==0?-1:1,ex=p[0]+(mob?16:34)+r()*20,ey=p[1]+up*(mob?14:26)+r()*8;
+        var tw=curve(p[0],p[1],(p[0]+ex)/2,p[1]+up*6,ex,ey,10,1.5,r);g+='<path d="'+taper(tw,mob?2.5:4.5,.8)+'" fill="#121211"/>';
+        var lg='';for(var m=0;m<5;m++){lg+=leaf(ex+(r()-.5)*16,ey+(r()-.5)*12,r()*360,mob?.45:.62,'#8f8e86',.85)}g+='<g class="lv">'+lg+'</g>'});
+      // leaf cluster + flower at tip
+      var lg='';for(var m=0;m<10;m++){lg+=leaf(tipX+(r()-.5)*36,tipY+(r()-.5)*20,r()*360,mob?.5:.7,'#8f8e86',.85)}
+      // site-style flower at tip
+      var fx=tipX+(mob?6:14),fy=tipY-(mob?6:12),L=mob?8:13,pw=L*.42,f='';
+      for(var q=0;q<8;q++){f+='<path transform="translate('+fx.toFixed(1)+','+fy.toFixed(1)+') rotate('+(q*45)+')" d="M0,0 C'+pw+','+(-L*.35)+' '+(pw*.6)+','+(-L*.9)+' 0,'+(-L)+' C'+(-pw*.6)+','+(-L*.9)+' '+(-pw)+','+(-L*.35)+' 0,0Z" fill="#f2c12e" fill-opacity=".5" stroke="#121211" stroke-width=".8" stroke-opacity=".55"/>'}
+      f+='<circle cx="'+fx.toFixed(1)+'" cy="'+fy.toFixed(1)+'" r="'+(L*.17).toFixed(1)+'" fill="#f2c12e"/>';
+      if(idx===0){f='<g opacity=".95">'+f+'</g>'}
+      g+='<g class="lv">'+lg+f+'</g></g>';
+      out+=g;
+    });
+    // roots into soil, kept in the left gutter so they never sit under the text
+    var gutter=Math.max(40,colL+(mob?0:80));
+    for(var i=0;i<12;i++){
+      var x0=TX+(i-5.5)*(mob?2:5), len=(mob?120:180)+r()*(mob?140:330), ex=Math.max(6,Math.min(gutter,TX+(r()-.35)*(mob?50:300))), ey=GY+len;
+      var rp=curve(x0,GY-4,(x0+ex)/2+(r()-.5)*50,GY+len*.4,ex,ey,26,mob?6:14,r);
+      out+='<path d="'+taper(rp,mob?6:(15-i*.6),1)+'" fill="#121211" opacity=".9"/>';
+      for(var q=0;q<2;q++){var p=rp[10+q*7],sx=Math.max(4,Math.min(gutter,p[0]+(r()-.5)*140)),sy=p[1]+50+r()*80;
+        out+='<path d="'+taper(curve(p[0],p[1],(p[0]+sx)/2,p[1]+30,sx,sy,12,4,r),mob?2:3.5,.6)+'" fill="#121211" opacity=".75"/>'}
+    }
+    svg.innerHTML=out;
+    observe();
+  }
+  var io;
+  function observe(){
+    var els=document.querySelectorAll('.rv,#tree .br');
+    if(!('IntersectionObserver' in window)||window.matchMedia('print').matches){els.forEach(function(e){e.classList.add('in')});return}
+    if(io)io.disconnect();
+    io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
+    els.forEach(function(e){io.observe(e)});
+  }
+  window.addEventListener('load',draw);
+  var t;window.addEventListener('resize',function(){clearTimeout(t);t=setTimeout(draw,200)});
+  window.revealAll=function(){document.querySelectorAll('.rv,#tree .br').forEach(function(e){e.classList.add('in')})};
+})();
+</script>
+</body></html>
